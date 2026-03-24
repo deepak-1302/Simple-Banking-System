@@ -1,12 +1,10 @@
 #include <iostream>
 using namespace std;
-
 class Bank {
 private:
     string name;
     int accountNumber;
     float balance;
-
 public:
     void createAccount() {
         cout << "Enter your name: ";
@@ -16,7 +14,6 @@ public:
         balance = 0;
         cout << "\nAccount created successfully!\n";
     }
-
     void deposit() {
         float amount;
         cout << "Enter amount to deposit: ";
@@ -24,12 +21,10 @@ public:
         balance += amount;
         cout << "Amount deposited successfully!\n";
     }
-
     void withdraw() {
         float amount;
         cout << "Enter amount to withdraw: ";
         cin >> amount;
-
         if (amount > balance) {
             cout << "Insufficient balance!\n";
         } else {
@@ -37,20 +32,16 @@ public:
             cout << "Withdrawal successful!\n";
         }
     }
-
     void display() {
         cout << "\nAccount Holder: " << name;
         cout << "\nAccount Number: " << accountNumber;
         cout << "\nBalance: ₹" << balance << endl;
     }
 };
-
 int main() {
     Bank user;
     int choice;
-
     user.createAccount();
-
     do {
         cout << "\n---- BANK MENU ----\n";
         cout << "1. Deposit\n";
@@ -59,7 +50,6 @@ int main() {
         cout << "4. Exit\n";
         cout << "Enter your choice: ";
         cin >> choice;
-
         switch (choice) {
         case 1:
             user.deposit();
@@ -76,8 +66,6 @@ int main() {
         default:
             cout << "Invalid choice!\n";
         }
-
     } while (choice != 4);
-
     return 0;
 }
